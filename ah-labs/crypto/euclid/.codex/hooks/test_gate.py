@@ -1,0 +1,1 @@
+/Users/arseny/Documents/harness/ah-skills/domains/code/hooks/test_gate.py

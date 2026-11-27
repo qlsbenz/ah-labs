@@ -1,0 +1,373 @@
+{
+  "entries": [
+    {
+      "domain": "code",
+      "kind": "skills",
+      "name": "code-build",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/code-build",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/skills/code-build",
+      "sha256": "52ba9fc84c5cda6d7539556573441746ec910a81e28813cde872149166c5f2eb",
+      "installed_at": "2026-10-27T12:52:53.082456+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "skills",
+      "name": "code-debug",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/code-debug",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/skills/code-debug",
+      "sha256": "31b76bbe654f27dd5cbda26f070295575da4c09dc03058ce9e36b1f85ceab79f",
+      "installed_at": "2026-10-27T12:52:53.085527+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "skills",
+      "name": "code-godot",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/code-godot",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/skills/code-godot",
+      "sha256": "53d23af353d64dfe98d0515f431179ec5a17646064e8cf89866d71e286da24bb",
+      "installed_at": "2026-10-27T12:52:53.170285+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "skills",
+      "name": "code-init",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/code-init",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/skills/code-init",
+      "sha256": "6b517d5e1ab4ce0a83864c3b684574868087dd9fa26711a9b266526ee57c6099",
+      "installed_at": "2026-10-27T12:52:53.171789+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "skills",
+      "name": "code-plan",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/code-plan",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/skills/code-plan",
+      "sha256": "bf0e65df620d4701450cad20cc9bb55d0ac80fd57be6edfabcce0eee64efad96",
+      "installed_at": "2026-10-27T12:52:53.172583+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "skills",
+      "name": "code-review",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/code-review",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/skills/code-review",
+      "sha256": "847da3547ab2fb872e41b43115f09db175757505708862f232e8fbfe4818a8ba",
+      "installed_at": "2026-10-27T12:52:53.173578+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "agents",
+      "name": "backend.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/backend.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/agents/backend.md",
+      "sha256": "84ab6698f7f9a0ada633c716f62ae5aac7223f0ea6319af48a30715b25c7e00a",
+      "installed_at": "2026-10-27T12:52:53.174337+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "agents",
+      "name": "code-debugger.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/code-debugger.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/agents/code-debugger.md",
+      "sha256": "bab58c92cb10021566ead717a1a6323c7193e8e2998b37269982f4381462730f",
+      "installed_at": "2026-10-27T12:52:53.174937+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "agents",
+      "name": "code-planner.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/code-planner.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/agents/code-planner.md",
+      "sha256": "04d28cfb5285f59195ea4bcca9ec7e30132973d09d5a2276a28e63f323bec939",
+      "installed_at": "2026-10-27T12:52:53.175981+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "agents",
+      "name": "code-reviewer.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/code-reviewer.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/agents/code-reviewer.md",
+      "sha256": "f9aa208a6e3856ebc827b79741eeec727ce1260b0b0ba677bf2b1305eab3a1f7",
+      "installed_at": "2026-10-27T12:52:53.176515+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "agents",
+      "name": "code-skeptic.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/code-skeptic.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/agents/code-skeptic.md",
+      "sha256": "3d96bde65f2f24ea63f29e5dd0d712746d7e708c05c1d144c42865205e14c77c",
+      "installed_at": "2026-10-27T12:52:53.177036+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "agents",
+      "name": "devops.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/agents/devops.md",
+      "sha256": "93ed45eee1f4b614d838bc1aac658472851e91783bca5ab9aca05410b03d4ce3",
+      "installed_at": "2026-10-27T12:52:53.177706+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "agents",
+      "name": "frontend.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/frontend.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/agents/frontend.md",
+      "sha256": "4213828266e5f912403968b18fd52f0a7d3089d8897429a3ea8985e178ef80c3",
+      "installed_at": "2026-10-27T12:52:53.17841+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "hooks",
+      "name": "hooks.json",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.codex/hooks.json",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/hooks/hooks.json",
+      "sha256": "0c23a0c70daf024149ea556f71c1f87a847ede9547fc127801910ae5778126ce",
+      "installed_at": "2026-10-27T12:52:53.179265+06:00"
+    },
+    {
+      "domain": "code",
+      "kind": "hooks",
+      "name": "test_gate.py",
+      "mode": "link",
+      "path": "/Users/arseny/Documents/Euclid/.codex/hooks/test_gate.py",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/code/hooks/test_gate.py",
+      "installed_at": "2026-10-27T12:52:53.179561+06:00"
+    },
+    {
+      "domain": "core",
+      "kind": "skills",
+      "name": "caveman",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/caveman",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/core/skills/caveman",
+      "sha256": "d7f2c5a6a4028ddd0988a30ee2491a159b32fd0057dee833f078729b4525c721",
+      "installed_at": "2026-10-27T12:52:53.180786+06:00"
+    },
+    {
+      "domain": "core",
+      "kind": "skills",
+      "name": "memory-bank",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/memory-bank",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/core/skills/memory-bank",
+      "sha256": "d113d286791d9d271ba3550a0b345db1df10de6583b577b03192b936ef92636f",
+      "installed_at": "2026-10-27T12:52:53.182136+06:00"
+    },
+    {
+      "domain": "core",
+      "kind": "skills",
+      "name": "memory-bank-defrag",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/memory-bank-defrag",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/core/skills/memory-bank-defrag",
+      "sha256": "d1df98b83575b225f30650fa37396c9f3e41095a67527ade5b6f6f954e5921cf",
+      "installed_at": "2026-10-27T12:52:53.183048+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "skills",
+      "name": "devops-architecture",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/devops-architecture",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/skills/devops-architecture",
+      "sha256": "8b703d386420d9b7f3313658c4058b0fbe83de3ef862b5c22448209c99c43f6a",
+      "installed_at": "2026-10-27T12:52:53.183903+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "skills",
+      "name": "devops-ci",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/devops-ci",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/skills/devops-ci",
+      "sha256": "4fe7f2b7f2fa6038d478173e1984341792e6a1567d2879869c89e5e2d35eab40",
+      "installed_at": "2026-10-27T12:52:53.184677+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "skills",
+      "name": "devops-diagnostic",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/devops-diagnostic",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/skills/devops-diagnostic",
+      "sha256": "9e2969e933cb696f27761dd662d55dee3a0fe67be0031193adb45f2ebe1d58db",
+      "installed_at": "2026-10-27T12:52:53.185464+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "skills",
+      "name": "devops-helm",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/devops-helm",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/skills/devops-helm",
+      "sha256": "157ac915f2cfca5571328430e7d17cb663cadcdc4aaba5ddac3b9385ed6230ea",
+      "installed_at": "2026-10-27T12:52:53.186276+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "skills",
+      "name": "devops-k8s",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/devops-k8s",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/skills/devops-k8s",
+      "sha256": "af9ad7ca7565d2083454b841a3c5402107127bca2c1b381d8270ebc6e8aa0c1d",
+      "installed_at": "2026-10-27T12:52:53.186933+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "skills",
+      "name": "devops-security",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/devops-security",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/skills/devops-security",
+      "sha256": "84b802e90ba3b906cc20d8c3b27c889c4670e2f433b4d8b736662653259646e1",
+      "installed_at": "2026-10-27T12:52:53.187735+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "skills",
+      "name": "devops-sre",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/devops-sre",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/skills/devops-sre",
+      "sha256": "f283256aa33239b536329ab1ef48b5f6d5b8ece35728486a67048fb1dd386617",
+      "installed_at": "2026-10-27T12:52:53.188465+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "agents",
+      "name": "devops-architecture.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops-architecture.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/agents/devops-architecture.md",
+      "sha256": "5de64b618176a98c53c96bd9f065053562f742e7ab83e943b30549ae4a3f0a70",
+      "installed_at": "2026-10-27T12:52:53.189042+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "agents",
+      "name": "devops-ci.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops-ci.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/agents/devops-ci.md",
+      "sha256": "0d3ae2180ddb8494e83d2cc5668e662b7c702505a6ba06e84a898d73572152e3",
+      "installed_at": "2026-10-27T12:52:53.189535+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "agents",
+      "name": "devops-diagnostic.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops-diagnostic.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/agents/devops-diagnostic.md",
+      "sha256": "24aa0e70babe36a384811c41a42ecc15dd5e09163753d957abb7974d39c24aac",
+      "installed_at": "2026-10-27T12:52:53.189963+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "agents",
+      "name": "devops-helm.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops-helm.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/agents/devops-helm.md",
+      "sha256": "22ba5333ecdc33ce6ac798411a0b17ae4acae549988c661ad33547f8419a6906",
+      "installed_at": "2026-10-27T12:52:53.190475+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "agents",
+      "name": "devops-k8s.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops-k8s.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/agents/devops-k8s.md",
+      "sha256": "a18e988a4f001519dec4960c5f90c7c465191b16b06a8c54b2707978dfe8e9ee",
+      "installed_at": "2026-10-27T12:52:53.19096+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "agents",
+      "name": "devops-security.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops-security.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/agents/devops-security.md",
+      "sha256": "bb307972fff0712862ba0ad535ec0245935305dfa057a617b72d1c817507b22e",
+      "installed_at": "2026-10-27T12:52:53.191346+06:00"
+    },
+    {
+      "domain": "devops",
+      "kind": "agents",
+      "name": "devops-sre.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/devops-sre.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/devops/agents/devops-sre.md",
+      "sha256": "d181c0538ceb3e9e8e119e17da89b1ceb49ec38247ad87cdd30c37dcc9ed549b",
+      "installed_at": "2026-10-27T12:52:53.191868+06:00"
+    },
+    {
+      "domain": "git",
+      "kind": "rules",
+      "name": "git-conventions.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/rules/git-conventions.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/git/rules/git-conventions.md",
+      "sha256": "0ba6bbc8afd3e2c0c82e9adc11d085659416935c35a3ccb2dff7d46443041490",
+      "installed_at": "2026-10-27T12:52:53.192661+06:00"
+    },
+    {
+      "domain": "git",
+      "kind": "skills",
+      "name": "git-conventional-commits",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/git-conventional-commits",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/git/skills/git-conventional-commits",
+      "sha256": "1e7c67b3111b97fd4a501afa5a3e0364b7f4d71afe80211e12ce8be05eba602b",
+      "installed_at": "2026-10-27T12:52:53.194078+06:00"
+    },
+    {
+      "domain": "git",
+      "kind": "skills",
+      "name": "git-flow",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/git-flow",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/git/skills/git-flow",
+      "sha256": "9b1d213e51acb6b071d987e13d66c3534b897ae5fd7f1b5cf65092bc6840f4dd",
+      "installed_at": "2026-10-27T12:52:53.19488+06:00"
+    },
+    {
+      "domain": "git",
+      "kind": "skills",
+      "name": "git-pr-description",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/skills/git-pr-description",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/git/skills/git-pr-description",
+      "sha256": "c95dcf12a1bd48009f4422222e73dce2d8b7d0bea562b4517feede67303d917d",
+      "installed_at": "2026-10-27T12:52:53.195928+06:00"
+    },
+    {
+      "domain": "git",
+      "kind": "agents",
+      "name": "git-flow.md",
+      "mode": "copy",
+      "path": "/Users/arseny/Documents/Euclid/.agents/agents/git-flow.md",
+      "source": "/Users/arseny/Documents/harness/ah-skills/domains/git/agents/git-flow.md",
+      "sha256": "257600c960f757fd1493b08b0fc281716211a71e989d8e71dd65aa78e98ed7b9",
+      "installed_at": "2026-10-27T12:52:53.196416+06:00"
+    }
+  ]
+}

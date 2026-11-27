@@ -1,0 +1,71 @@
+{
+  "description": "Project test gate for Codex agent and subagent stops.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/Users/arseny/Documents/Euclid/.codex/hooks/test_gate.py'"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/Users/arseny/Documents/Euclid/.codex/hooks/test_gate.py'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/Users/arseny/Documents/Euclid/.codex/hooks/test_gate.py'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/Users/arseny/Documents/Euclid/.codex/hooks/test_gate.py'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/Users/arseny/Documents/Euclid/.codex/hooks/stop_test_gate.py'",
+            "timeout": 30,
+            "statusMessage": "Checking test execution"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/Users/arseny/Documents/Euclid/.codex/hooks/test_gate.py'",
+            "timeout": 30,
+            "statusMessage": "Checking test execution"
+          }
+        ]
+      }
+    ]
+  }
+}
