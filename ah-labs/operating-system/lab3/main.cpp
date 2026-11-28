@@ -1,103 +1,113 @@
 #include <dirent.h>
 #include <sys/stat.h>
-#include <unistd.h>
 
 #include <cerrno>
-#include <climits>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <string>
 
-[[noreturn]] static void fail(const std::string& what,
-                              const std::string& path) {
-  std::fprintf(stderr, "Error: %s '%s': %s\n", what.c_str(), path.c_str(),
-               std::strerror(errno));
-  std::exit(EXIT_FAILURE);
+static bool access_error(int error) {
+    return error == EACCES || error == EPERM;
 }
 
-static std::string current_dir() {
-  char buf[PATH_MAX];
-  if (getcwd(buf, sizeof(buf)) == nullptr)
-    fail("failed to get the working directoryг", ".");
-  return std::string(buf);
+static bool report_error(const char* operation, const char* path, int error) {
+    std::fprintf(stderr, "%s «%s»: %s\n", operation, path, std::strerror(error));
+    return false;
 }
 
-static std::string parent_of(const std::string& path) {
-  std::size_t pos = path.rfind('/');
-  if (pos == std::string::npos || pos == 0) return "/";
-  return path.substr(0, pos);
-}
-
-static int scan_directory(const std::string& dir, const struct stat& target) {
-  DIR* d = opendir(dir.c_str());
-  if (d == nullptr) fail("failed to open directory", dir);
-
-  int count = 0;
-  errno = 0;
-  while (dirent* entry = readdir(d)) {
-    std::string full = (dir == "/" ? "" : dir) + "/" + entry->d_name;
-
-    struct stat link_info;
-    if (lstat(full.c_str(), &link_info) != 0) {
-      int saved = errno;
-      closedir(d);
-      errno = saved;
-      fail("lstat failed for", full);
+static bool check_entry(const char* path, const struct stat& target, size_t& count) {
+    struct stat entry;
+    if (lstat(path, &entry) != 0) {
+        const int error = errno;
+        return error == ENOENT || access_error(error) ||
+               report_error("Не удалось проверить запись", path, error);
     }
-    if (!S_ISLNK(link_info.st_mode)) {
-      errno = 0;
-      continue;
+    if (!S_ISLNK(entry.st_mode)) {
+        return true;
     }
 
-    struct stat dest_info;
-    if (stat(full.c_str(), &dest_info) != 0) {
-      if (errno == ENOENT || errno == ENOTDIR || errno == ELOOP) {
+    struct stat destination;
+    if (stat(path, &destination) != 0) {
+        const int error = errno;
+        return error == ENOENT || error == ENOTDIR || error == ELOOP ||
+               access_error(error) || report_error("Не удалось разрешить ссылку", path, error);
+    }
+    if (destination.st_dev == target.st_dev && destination.st_ino == target.st_ino) {
+        std::puts(path);
+        ++count;
+    }
+    return true;
+}
+
+static bool scan_directory(const char* path, const struct stat& target, size_t& count) {
+    DIR* directory = opendir(path);
+    if (directory == NULL) {
+        const int error = errno;
+        return access_error(error) || report_error("Не удалось открыть каталог", path, error);
+    }
+
+    const char* separator = std::strcmp(path, "/") == 0 ? "" : "/";
+    bool success = true;
+    while (success) {
         errno = 0;
-        continue;
-      }
-      int saved = errno;
-      closedir(d);
-      errno = saved;
-      fail("stat failed for", full);
+        const struct dirent* entry = readdir(directory);
+        if (entry == NULL) {
+            const int error = errno;
+            if (error != 0 && error != ENOENT && !access_error(error)) {
+                success = report_error("Не удалось прочитать каталог", path, error);
+            }
+            break;
+        }
+
+        const size_t length = std::strlen(path) + std::strlen(separator) +
+                              std::strlen(entry->d_name) + 1;
+        char* entry_path = static_cast<char*>(std::malloc(length));
+        if (entry_path == NULL) {
+            success = report_error("Не удалось выделить память", path, errno);
+            break;
+        }
+        std::snprintf(entry_path, length, "%s%s%s", path, separator, entry->d_name);
+        success = check_entry(entry_path, target, count);
+        std::free(entry_path);
     }
 
-    if (dest_info.st_dev == target.st_dev &&
-        dest_info.st_ino == target.st_ino) {
-      std::printf("%s\n", full.c_str());
-      ++count;
+    if (closedir(directory) != 0 && success) {
+        return report_error("Не удалось закрыть каталог", path, errno);
     }
-    errno = 0;
-  }
-
-  if (errno != 0) {
-    int saved = errno;
-    closedir(d);
-    errno = saved;
-    fail("directory reading error", dir);
-  }
-
-  if (closedir(d) != 0) fail("failed to close directory", dir);
-  return count;
+    return success;
 }
 
 int main() {
-  std::string dir = current_dir();
+    char* path = realpath(".", NULL);
+    if (path == NULL) {
+        report_error("Не удалось определить текущий каталог", ".", errno);
+        return EXIT_FAILURE;
+    }
 
-  struct stat target;
-  if (stat(dir.c_str(), &target) != 0)
-    fail("stat failed for the source directory", dir);
+    struct stat target;
+    if (stat(path, &target) != 0) {
+        report_error("Не удалось проверить текущий каталог", path, errno);
+        std::free(path);
+        return EXIT_FAILURE;
+    }
 
-  std::printf("Source directory: %s\n", dir.c_str());
-  std::printf("Found soft links:\n");
+    size_t count = 0;
+    while (true) {
+        if (!scan_directory(path, target, count)) {
+            std::free(path);
+            return EXIT_FAILURE;
+        }
+        if (std::strcmp(path, "/") == 0) {
+            break;
+        }
+        char* separator = std::strrchr(path, '/');
+        if (separator == path) {
+            ++separator;
+        }
+        *separator = '\0';
+    }
 
-  int total = 0;
-  while (true) {
-    total += scan_directory(dir, target);
-    if (dir == "/") break;
-    dir = parent_of(dir);
-  }
-
-  std::printf("Total linksк: %d\n", total);
-  return EXIT_SUCCESS;
+    std::free(path);
+    std::printf("Всего символических ссылок: %zu\n", count);
+    return EXIT_SUCCESS;
 }

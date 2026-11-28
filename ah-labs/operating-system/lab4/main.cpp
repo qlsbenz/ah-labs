@@ -30,8 +30,6 @@ public:
                 log("Автомобиль " + std::to_string(id) + " ждет зеленого света");
             }
 
-            // wait освобождает mutex на время ожидания и проверяет условие
-            // повторно после пробуждения (в том числе ложного).
             changed_.wait(lock, [&] {
                 return !clearing_ && greenDirection_ == direction;
             });
@@ -44,7 +42,6 @@ public:
                 ". На мосту: " + std::to_string(onBridge_));
         }
 
-        // Проезд выполняется без блокировки: несколько машин едут параллельно.
         std::this_thread::sleep_for(travelTime);
 
         {
@@ -63,15 +60,12 @@ public:
         logLights();
 
         while (finishedCars_ < totalCars_) {
-            // Уведомления от автомобилей не сокращают длительность фазы.
             if (changed_.wait_for(lock, greenTime, [&] {
                     return finishedCars_ == totalCars_;
                 })) {
                 break;
             }
 
-            // Сначала закрываем оба въезда, затем ждем освобождения моста.
-            // Иначе встречные машины могли бы въехать при смене зеленого.
             clearing_ = true;
             log("Светофоры: север КРАСНЫЙ, юг КРАСНЫЙ. Освобождение моста");
             changed_.wait(lock, [&] { return onBridge_ == 0; });
@@ -94,7 +88,6 @@ public:
     }
 
 private:
-    // Все обращения к состоянию моста и вывод выполняются под одним mutex.
     void log(const std::string& message) const {
         const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now() - start_);
